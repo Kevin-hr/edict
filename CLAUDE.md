@@ -44,6 +44,17 @@
   1. 浏览器访问地址必须是 `http://127.0.0.1:7891`。
   2. 遇到白屏，直接按 `Ctrl + Shift + N` 打开无痕模式访问，或者按 `F12` 打开控制台，右键左上角刷新按钮选择 **"清空缓存并硬性重新加载" (Empty Cache and Hard Reload)**。
 
+#### 常见坑点 6：移动端（飞书等）局域网无法访问 WSL 服务
+- **遇到问题**：在电脑浏览器使用 `127.0.0.1:7891` 正常访问，但在手机端输入电脑局域网 IP（如 `192.168.1.28:7891`）提示拒绝连接。
+- **根本原因**：WSL 2 运行在独立的虚拟网络中，默认仅通过 `localhost` (127.0.0.1) 转发至 Windows。Windows 宿主机不会自动将物理网卡收到的流量路由进 WSL 2 的内部网络。
+- **唯一正确解法**：在 Windows 宿主机上以管理员身份执行端口代理映射（Port Proxy）：
+  ```powershell
+  # 建立 Windows 到 WSL 的双向隧道
+  netsh interface portproxy add v4tov4 listenport=7891 listenaddress=0.0.0.0 connectport=7891 connectaddress=127.0.0.1
+  # 放行防火墙
+  New-NetFirewallRule -DisplayName "Edict Dashboard" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 7891
+  ```
+
 ---
 
 ## 🛠️ 项目主要结构与命令维护
