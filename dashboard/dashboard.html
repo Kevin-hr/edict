@@ -639,6 +639,33 @@
     .tpl-field{margin-bottom:14px}
     .tpl-label{font-size:12px;font-weight:600;display:block;margin-bottom:6px}
     .tpl-input{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:13px;outline:none}
+    .btn-huge-edict {
+      padding: 14px 28px;
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f5c842, #ff9a3c);
+      color: #000;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(245, 200, 66, 0.4);
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .btn-huge-edict:hover {
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 10px 30px rgba(245, 200, 66, 0.6);
+      filter: brightness(1.1);
+    }
+    .btn-huge-edict:active {
+      transform: scale(0.98);
+    }
+    .btn-huge-edict span {
+      font-size: 24px;
+    }
   </style>
 </head>
 <body>
@@ -683,6 +710,18 @@
 
   <!-- ══ 旨意看板 ══ -->
   <div class="panel active" id="panel-edicts">
+    <div style="margin: 4px 0 24px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <button class="btn-huge-edict" onclick="quickCreateTask()">
+        <span>➕</span> 传旨 (新建旨意)
+      </button>
+      <div style="flex: 1; min-width: 200px;">
+        <div style="font-size: 15px; font-weight: 700; color: var(--warn); margin-bottom: 4px;">🤴 太子待命</div>
+        <div style="font-size: 12px; color: var(--muted); line-height: 1.4;">
+          点击上方按钮或直接在飞书发送消息。<br/>
+          太子会自动识别您的意图，分拣闲聊并转交中书省规划。
+        </div>
+      </div>
+    </div>
     <div class="archive-bar" id="archive-bar">
       <span class="ab-label">📋 筛选：</span>
       <button class="ab-btn active" data-filter="active" onclick="setEdictFilter('active')">🔥 进行中</button>
@@ -3142,6 +3181,28 @@ async function executeTemplate(e, tplId){
     toast('⚠️ 服务器连接失败，已复制到剪贴板', 'err', 4000);
     navigator.clipboard.writeText(cmd).catch(()=>{});
     closeModal();
+  }
+}
+
+async function quickCreateTask() {
+  const title = prompt("请输入旨意内容 (任务标题)：\n(太子会自动分拣并转交中书省规划)");
+  if (!title || !title.trim()) return;
+  
+  try {
+    const r = await postJ(API+'/create-task', {
+      title: title.trim(),
+      org: '太子',
+      official: '皇上',
+      priority: 'normal'
+    });
+    if (r.ok) {
+      toast(`📜 ${r.taskId} 旨意已下达`, 'ok', 5000);
+      loadAll();
+    } else {
+      toast(r.error || '下旨失败', 'err');
+    }
+  } catch (err) {
+    toast('⚠️ 无法连接服务器', 'err');
   }
 }
 

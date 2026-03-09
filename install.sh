@@ -249,6 +249,21 @@ build_frontend() {
   fi
 }
 
+# ── Step 4.5: 安装 Python 依赖 ────────────────────────────────
+install_python_deps() {
+  info "正在安装 Python 后端依赖..."
+  if [ -f "$REPO_DIR/edict/backend/requirements.txt" ]; then
+    if ! command -v pip &>/dev/null && ! command -v pip3 &>/dev/null && ! python3 -m pip --version &>/dev/null; then
+      warn "未找到 pip，请先安装 Python pip (如: sudo apt install python3-pip)"
+      warn "跳过 Python 依赖自动安装，后续数据同步可能会失败失败"
+      return
+    fi
+    pip3 install -r "$REPO_DIR/edict/backend/requirements.txt" 2>/dev/null || pip install -r "$REPO_DIR/edict/backend/requirements.txt" 2>/dev/null || python3 -m pip install -r "$REPO_DIR/edict/backend/requirements.txt" || warn "依赖安装遇到问题，请手动执行 pip install"
+  else
+    warn "未找到 backend/requirements.txt"
+  fi
+}
+
 # ── Step 5: 首次数据同步 ────────────────────────────────────
 first_sync() {
   info "执行首次数据同步..."
@@ -278,6 +293,7 @@ create_workspaces
 register_agents
 init_data
 build_frontend
+install_python_deps
 first_sync
 restart_gateway
 

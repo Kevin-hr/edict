@@ -73,17 +73,17 @@
 
 这不是花哨的 metaphor，这是**真正的分权制衡**：
 
-| | CrewAI | MetaGPT | AutoGen | **三省六部** |
-|---|:---:|:---:|:---:|:---:|
-| **审核机制** | ❌ 无 | ⚠️ 可选 | ⚠️ Human-in-loop | **✅ 门下省专职审核 · 可封驳** |
-| **实时看板** | ❌ | ❌ | ❌ | **✅ 军机处 Kanban + 时间线** |
-| **任务干预** | ❌ | ❌ | ❌ | **✅ 叫停 / 取消 / 恢复** |
-| **流转审计** | ⚠️ | ⚠️ | ❌ | **✅ 完整奏折存档** |
-| **Agent 健康监控** | ❌ | ❌ | ❌ | **✅ 心跳 + 活跃度检测** |
-| **热切换模型** | ❌ | ❌ | ❌ | **✅ 看板内一键切换 LLM** |
-| **技能管理** | ❌ | ❌ | ❌ | **✅ 查看 / 添加 Skills** |
-| **新闻聚合推送** | ❌ | ❌ | ❌ | **✅ 天下要闻 + 飞书推送** |
-| **部署难度** | 中 | 高 | 中 | **低 · 一键安装 / Docker** |
+|                          | CrewAI |  MetaGPT  |      AutoGen      |          **三省六部**          |
+| ------------------------ | :----: | :-------: | :----------------: | :-----------------------------------: |
+| **审核机制**       | ❌ 无 | ⚠️ 可选 | ⚠️ Human-in-loop | **✅ 门下省专职审核 · 可封驳** |
+| **实时看板**       |   ❌   |    ❌    |         ❌         |  **✅ 军机处 Kanban + 时间线**  |
+| **任务干预**       |   ❌   |    ❌    |         ❌         |    **✅ 叫停 / 取消 / 恢复**    |
+| **流转审计**       |  ⚠️  |   ⚠️   |         ❌         |       **✅ 完整奏折存档**       |
+| **Agent 健康监控** |   ❌   |    ❌    |         ❌         |    **✅ 心跳 + 活跃度检测**    |
+| **热切换模型**     |   ❌   |    ❌    |         ❌         |    **✅ 看板内一键切换 LLM**    |
+| **技能管理**       |   ❌   |    ❌    |         ❌         |    **✅ 查看 / 添加 Skills**    |
+| **新闻聚合推送**   |   ❌   |    ❌    |         ❌         |   **✅ 天下要闻 + 飞书推送**   |
+| **部署难度**       |   中   |    高    |         中         |   **低 · 一键安装 / Docker**   |
 
 > **核心差异：制度性审核 + 完全可观测 + 实时可干预**
 
@@ -111,6 +111,7 @@ CrewAI 和 AutoGen 的 Agent 协作模式是 **"做完就交"**——没有人�
 ## ✨ 功能全景
 
 ### 🏛️ 十二部制 Agent 架构
+
 - **太子** 消息分拣 —— 闲聊自动回复，旨意才建任务
 - **三省**（中书·门下·尚书）负责规划、审议、派发
 - **七部**（户·礼·兵·刑·工·吏 + 早朝官）负责专项执行
@@ -123,116 +124,55 @@ CrewAI 和 AutoGen 的 Agent 协作模式是 **"做完就交"**——没有人�
 <table>
 <tr><td width="50%">
 
-**📋 旨意看板 · Kanban**
-- 按状态列展示全部任务
-- 省部过滤 + 全文搜索
-- 心跳徽章（🟢活跃 🟡停滞 🔴告警）
-- 任务详情 + 完整流转链
-- 叫停 / 取消 / 恢复操作
-
-</td><td width="50%">
-
-**🔭 省部调度 · Monitor**
-- 可视化各状态任务数量
-- 部门分布横向条形图
-- Agent 健康状态实时卡片
-
-</td></tr>
-<tr><td>
-
-**📜 奏折阁 · Memorials**
-- 已完成旨意自动归档为奏折
-- 五阶段时间线：圣旨→中书→门下→六部→回奏
-- 一键复制为 Markdown
-- 按状态筛选
-
-</td><td>
-
-**📜 旨库 · Template Library**
-- 9 个预设圣旨模板
-- 分类筛选 · 参数表单 · 预估时间和费用
-- 预览旨意 → 一键下旨
-
-</td></tr>
-<tr><td>
-
-**👥 官员总览 · Officials**
-- Token 消耗排行榜
-- 活跃度 · 完成数 · 会话统计
-
-</td><td>
-
-**📰 天下要闻 · News**
-- 每日自动采集科技/财经资讯
-- 分类订阅管理 + 飞书推送
-
-</td></tr>
-<tr><td>
-
-**⚙️ 模型配置 · Models**
-- 每个 Agent 独立切换 LLM
-- 应用后自动重启 Gateway（~5秒生效）
-
-</td><td>
-
-**🛠️ 技能配置 · Skills**
-- 各省部已安装 Skills 一览
-- 查看详情 + 添加新技能
-
-</td></tr>
-<tr><td>
-
-**💬 小任务 · Sessions**
-- OC-* 会话实时监控
-- 来源渠道 · 心跳 · 消息预览
-
-</td><td>
-
-**🎬 上朝仪式 · Ceremony**
-- 每日首次打开播放开场动画
-- 今日统计 · 3.5秒自动消失
-
-</td></tr>
-</table>
-
 ---
 
 ## 🖼️ 截图
 
 ### 旨意看板
+
 ![旨意看板](docs/screenshots/01-kanban-main.png)
 
 <details>
 <summary>📸 展开查看更多截图</summary>
 
 ### 省部调度
+
 ![省部调度](docs/screenshots/02-monitor.png)
 
 ### 任务流转详情
+
 ![任务流转详情](docs/screenshots/03-task-detail.png)
 
 ### 模型配置
+
 ![模型配置](docs/screenshots/04-model-config.png)
 
 ### 技能配置
+
 ![技能配置](docs/screenshots/05-skills-config.png)
 
 ### 官员总览
+
 ![官员总览](docs/screenshots/06-official-overview.png)
 
 ### 会话记录
+
 ![会话记录](docs/screenshots/07-sessions.png)
 
 ### 奏折归档
+
 ![奏折归档](docs/screenshots/08-memorials.png)
 
 ### 圣旨模板
+
 ![圣旨模板](docs/screenshots/09-templates.png)
 
 ### 天下要闻
+
 ![天下要闻](docs/screenshots/10-morning-briefing.png)
 
 ### 上朝仪式
+
 ![上朝仪式](docs/screenshots/11-ceremony.png)
 
 </details>
@@ -246,22 +186,26 @@ CrewAI 和 AutoGen 的 Agent 协作模式是 **"做完就交"**——没有人�
 ```bash
 docker run -p 7891:7891 cft0808/sansheng-demo
 ```
+
 打开 http://localhost:7891 即可体验军机处看板。
 
 <details>
 <summary><b>⚠️ 遇到 <code>exec format error</code>？（点击展开）</b></summary>
 
 如果你在 **x86/amd64** 机器（如 Ubuntu、WSL2）上看到：
+
 ```
 exec /usr/local/bin/python3: exec format error
 ```
 
 这是因为镜像架构不匹配。请使用 `--platform` 参数：
+
 ```bash
 docker run --platform linux/amd64 -p 7891:7891 cft0808/sansheng-demo
 ```
 
 或使用 docker-compose（已内置 `platform: linux/amd64`）：
+
 ```bash
 docker compose up
 ```
@@ -271,6 +215,7 @@ docker compose up
 ### 完整安装
 
 #### 前置条件
+
 - [OpenClaw](https://openclaw.ai) 已安装
 - Python 3.9+
 - macOS / Linux
@@ -280,10 +225,12 @@ docker compose up
 ```bash
 git clone https://github.com/cft0808/edict.git
 cd edict
+# ⚠️ 强烈建议：在此步前激活您的虚拟环境 (如: source venv/bin/activate) 
 chmod +x install.sh && ./install.sh
 ```
 
 安装脚本自动完成：
+
 - ✅ 创建全量 Agent Workspace（含太子/吏部/早朝，兼容历史 main）
 - ✅ 写入各省部 SOUL.md（角色人格 + 工作流规则 + 数据清洗规范）
 - ✅ 注册 Agent 及权限矩阵到 `openclaw.json`
@@ -350,31 +297,31 @@ open http://127.0.0.1:7891
 
 ### 各省部职责
 
-| 部门 | Agent ID | 职责 | 擅长领域 |
-|------|----------|------|---------|
-| � **太子** | `taizi` | 消息分拣、需求整理 | 闲聊识别、旨意提炼、标题概括 |
-| 📜 **中书省** | `zhongshu` | 接旨、规划、拆解 | 需求理解、任务分解、方案设计 |
-| 🔍 **门下省** | `menxia` | 审议、把关、封驳 | 质量评审、风险识别、标准把控 |
-| 📮 **尚书省** | `shangshu` | 派发、协调、汇总 | 任务调度、进度跟踪、结果整合 |
-| 💰 **户部** | `hubu` | 数据、资源、核算 | 数据处理、报表生成、成本分析 |
-| 📝 **礼部** | `libu` | 文档、规范、报告 | 技术文档、API 文档、规范制定 |
-| ⚔️ **兵部** | `bingbu` | 代码、算法、巡检 | 功能开发、Bug 修复、代码审查 |
-| ⚖️ **刑部** | `xingbu` | 安全、合规、审计 | 安全扫描、合规检查、红线管控 |
-| 🔧 **工部** | `gongbu` | CI/CD、部署、工具 | Docker 配置、流水线、自动化 |
-| 📋 **吏部** | `libu_hr` | 人事、Agent 管理 | Agent 注册、权限维护、培训 |
-| 🌅 **早朝官** | `zaochao` | 每日早朝、新闻聚合 | 定时播报、数据汇总 |
+| 部门               | Agent ID     | 职责               | 擅长领域                     |
+| ------------------ | ------------ | ------------------ | ---------------------------- |
+| �**太子**   | `taizi`    | 消息分拣、需求整理 | 闲聊识别、旨意提炼、标题概括 |
+| 📜**中书省** | `zhongshu` | 接旨、规划、拆解   | 需求理解、任务分解、方案设计 |
+| 🔍**门下省** | `menxia`   | 审议、把关、封驳   | 质量评审、风险识别、标准把控 |
+| 📮**尚书省** | `shangshu` | 派发、协调、汇总   | 任务调度、进度跟踪、结果整合 |
+| 💰**户部**   | `hubu`     | 数据、资源、核算   | 数据处理、报表生成、成本分析 |
+| 📝**礼部**   | `libu`     | 文档、规范、报告   | 技术文档、API 文档、规范制定 |
+| ⚔️**兵部** | `bingbu`   | 代码、算法、巡检   | 功能开发、Bug 修复、代码审查 |
+| ⚖️**刑部** | `xingbu`   | 安全、合规、审计   | 安全扫描、合规检查、红线管控 |
+| 🔧**工部**   | `gongbu`   | CI/CD、部署、工具  | Docker 配置、流水线、自动化  |
+| 📋**吏部**   | `libu_hr`  | 人事、Agent 管理   | Agent 注册、权限维护、培训   |
+| 🌅**早朝官** | `zaochao`  | 每日早朝、新闻聚合 | 定时播报、数据汇总           |
 
 ### 权限矩阵
 
 > 不是想发就能发 —— 真正的分权制衡
 
-| From ↓ \ To → | 太子 | 中书 | 门下 | 尚书 | 户 | 礼 | 兵 | 刑 | 工 | 吏 |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **太子** | — | ✅ | | | | | | | | |
-| **中书省** | ✅ | — | ✅ | ✅ | | | | | | |
-| **门下省** | | ✅ | — | ✅ | | | | | | |
-| **尚书省** | | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **六部+吏部** | | | | ✅ | | | | | | |
+|   From ↓ \ To →   | 太子 | 中书 | 门下 | 尚书 | 户 | 礼 | 兵 | 刑 | 工 | 吏 |
+| :-----------------: | :--: | :--: | :--: | :--: | :-: | :-: | :-: | :-: | :-: | :-: |
+|   **太子**   |  —  |  ✅  |      |      |    |    |    |    |    |    |
+|  **中书省**  |  ✅  |  —  |  ✅  |  ✅  |    |    |    |    |    |    |
+|  **门下省**  |      |  ✅  |  —  |  ✅  |    |    |    |    |    |    |
+|  **尚书省**  |      |  ✅  |  ✅  |  —  | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **六部+吏部** |      |      |      |  ✅  |    |    |    |    |    |    |
 
 ### 任务状态流转
 
@@ -522,6 +469,7 @@ curl http://localhost:7891/api/remote-skills-list
 **官方 Skills Hub：** https://github.com/openclaw-ai/skills-hub
 
 支持的 Skills：
+
 - `code_review` — 代码审查（Python/JS/Go）
 - `api_design` — API 设计审查
 - `security_audit` — 安全审计
@@ -535,15 +483,15 @@ curl http://localhost:7891/api/remote-skills-list
 
 ## 🔧 技术亮点
 
-| 特点 | 说明 |
-|------|------|
-| **React 18 前端** | TypeScript + Vite + Zustand 状态管理，13 个功能组件 |
-| **纯 stdlib 后端** | `server.py` 基于 `http.server`，零依赖，同时提供 API + 静态文件服务 |
-| **Agent 思考可视** | 实时展示 Agent 的 thinking 过程、工具调用、返回结果 |
-| **一键安装** | `install.sh` 自动完成全部配置 |
-| **15 秒同步** | 数据自动刷新，看板倒计时显示 |
-| **每日仪式** | 首次打开播放上朝开场动画 |
-| **远程 Skills 生态** | 从 GitHub/URL 一键导入能力，支持版本管理 + CLI + API + UI |
+| 特点                       | 说明                                                                    |
+| -------------------------- | ----------------------------------------------------------------------- |
+| **React 18 前端**    | TypeScript + Vite + Zustand 状态管理，13 个功能组件                     |
+| **纯 stdlib 后端**   | `server.py` 基于 `http.server`，零依赖，同时提供 API + 静态文件服务 |
+| **Agent 思考可视**   | 实时展示 Agent 的 thinking 过程、工具调用、返回结果                     |
+| **一键安装**         | `install.sh` 自动完成全部配置                                         |
+| **15 秒同步**        | 数据自动刷新，看板倒计时显示                                            |
+| **每日仪式**         | 首次打开播放上朝开场动画                                                |
+| **远程 Skills 生态** | 从 GitHub/URL 一键导入能力，支持版本管理 + CLI + API + UI               |
 
 ---
 
@@ -552,29 +500,30 @@ curl http://localhost:7891/api/remote-skills-list
 ### 核心文档
 
 - **[📖 任务分发流转完整架构](docs/task-dispatch-architecture.md)** — **必读文档**
+
   - 详细讲解三省六部如何处理复杂任务的业务设计和技术实现
   - 涵盖：9大任务状态机 / 权限矩阵 / 4阶段调度（重试→升级→回滚）/ Session JSONL数据融合
   - 包含完整的使用案例、API端点说明、CLI工具文档
   - 对标 CrewAI/AutoGen：为什么制度化>自由协作
   - 故障场景与恢复机制
   - **读这个文档会理解为什么三省六部这么强大**（9500+ 字，30 分钟完整理解）
-
 - **[🎓 远程 Skills 资源管理指南](docs/remote-skills-guide.md)** — Skills 生态
+
   - 从网上连接和增补 skills，支持 GitHub/Gitee/任意 HTTPS URL
   - 官方 Skills Hub 预设能力库
   - CLI 工具 + 看板 UI + Restful API
   - Skills 文件规范与安全防护
   - 支持版本管理和一键更新
-
 - **[⚡ Remote Skills 快速入门](docs/remote-skills-quickstart.md)** — 5 分钟上手
+
   - 快速体验、CLI 命令、看板操作示例
   - 创建自己的 Skills 库
   - API 完整参考 + 常见问题
-
 - **[🚀 快速上手指南](docs/getting-started.md)** — 新手入门
 - **[🤝 贡献指南](CONTRIBUTING.md)** — 想参与贡献？从这里开始
 
 ---
+
 ## 🔧 常见问题排查
 
 <details>
@@ -585,23 +534,27 @@ curl http://localhost:7891/api/remote-skills-list
 **排查步骤**：
 
 1. **检查 Agent 注册状态**：
+
 ```bash
 curl -s http://127.0.0.1:7891/api/agents-status | python3 -m json.tool
 ```
+
 确认 `taizi` agent 的 `statusLabel` 是 `alive`。
 
 2. **检查 Gateway 日志**：
+
 ```bash
 ls /tmp/openclaw/ | tail -5          # 找到最新日志
 grep -i "error\|fail\|unknown" /tmp/openclaw/openclaw-*.log | tail -20
 ```
 
 3. **常见原因**：
+
    - Agent ID 不匹配（已在 v1.2 修复：`main` → `taizi`）
    - LLM provider 超时（增加了自动重试）
    - 僵尸 Agent 进程（运行 `ps aux | grep openclaw` 检查）
-
 4. **强制重试**：
+
 ```bash
 # 手动触发巡检扫描（自动重试卡住的任务）
 curl -X POST http://127.0.0.1:7891/api/scheduler-scan \
@@ -618,6 +571,7 @@ curl -X POST http://127.0.0.1:7891/api/scheduler-scan \
 **原因**：镜像架构（arm64）与主机架构（amd64）不匹配。
 
 **解决**：
+
 ```bash
 # 方法 1：指定平台
 docker run --platform linux/amd64 -p 7891:7891 cft0808/sansheng-demo
@@ -634,6 +588,7 @@ docker compose up
 **症状**：`python3 scripts/skill_manager.py import-official-hub` 报错。
 
 **排查**：
+
 ```bash
 # 测试网络连通性
 curl -I https://raw.githubusercontent.com/openclaw-ai/skills-hub/main/code_review/SKILL.md
@@ -644,6 +599,7 @@ python3 scripts/skill_manager.py import-official-hub --agents zhongshu
 ```
 
 **常见原因**：
+
 - 中国大陆访问 GitHub raw 资源需要代理
 - 网络超时（已增加到 30 秒 + 自动重试 3 次）
 - 官方 Skills Hub 仓库维护中
@@ -651,36 +607,40 @@ python3 scripts/skill_manager.py import-official-hub --agents zhongshu
 </details>
 
 ---
+
 ## �🗺️ Roadmap
 
 > 完整路线图及参与方式：[ROADMAP.md](ROADMAP.md)
 
 ### Phase 1 — 核心架构 ✅
-- [x] 十二部制 Agent 架构（太子 + 三省 + 七部 + 早朝官）+ 权限矩阵
-- [x] 军机处实时看板（10 个功能面板 + 实时活动面板）
-- [x] 任务叫停 / 取消 / 恢复
-- [x] 奏折系统（自动归档 + 五阶段时间线）
-- [x] 圣旨模板库（9 个预设 + 参数表单）
-- [x] 上朝仪式感动画
-- [x] 天下要闻 + 飞书推送 + 订阅管理
-- [x] 模型热切换 + 技能管理 + 技能添加
-- [x] 官员总览 + Token 消耗统计
-- [x] 小任务 / 会话监控
-- [x] 太子消息分拣（闲聊自动回复 / 旨意建任务）
-- [x] 旨意数据清洗（路径/元数据/前缀自动剥离）
-- [x] 重复任务防护 + 已完成任务保护
-- [x] 端到端测试覆盖（17 个断言）
-- [x] React 18 前端重构（TypeScript + Vite + Zustand · 13 组件）
-- [x] Agent 思考过程可视化（实时 thinking / 工具调用 / 返回结果）
-- [x] 前后端一体化部署（server.py 同时提供 API + 静态文件服务）
+
+- [X] 十二部制 Agent 架构（太子 + 三省 + 七部 + 早朝官）+ 权限矩阵
+- [X] 军机处实时看板（10 个功能面板 + 实时活动面板）
+- [X] 任务叫停 / 取消 / 恢复
+- [X] 奏折系统（自动归档 + 五阶段时间线）
+- [X] 圣旨模板库（9 个预设 + 参数表单）
+- [X] 上朝仪式感动画
+- [X] 天下要闻 + 飞书推送 + 订阅管理
+- [X] 模型热切换 + 技能管理 + 技能添加
+- [X] 官员总览 + Token 消耗统计
+- [X] 小任务 / 会话监控
+- [X] 太子消息分拣（闲聊自动回复 / 旨意建任务）
+- [X] 旨意数据清洗（路径/元数据/前缀自动剥离）
+- [X] 重复任务防护 + 已完成任务保护
+- [X] 端到端测试覆盖（17 个断言）
+- [X] React 18 前端重构（TypeScript + Vite + Zustand · 13 组件）
+- [X] Agent 思考过程可视化（实时 thinking / 工具调用 / 返回结果）
+- [X] 前后端一体化部署（server.py 同时提供 API + 静态文件服务）
 
 ### Phase 2 — 制度深化 🚧
+
 - [ ] 御批模式（人工审批 + 一键准奏/封驳）
 - [ ] 功过簿（Agent 绩效评分体系）
 - [ ] 急递铺（Agent 间实时消息流可视化）
 - [ ] 国史馆（知识库检索 + 引用溯源）
 
 ### Phase 3 — 生态扩展
+
 - [ ] Docker Compose + Demo 镜像
 - [ ] Notion / Linear 适配器
 - [ ] 年度大考（Agent 年度绩效报告）
@@ -694,6 +654,7 @@ python3 scripts/skill_manager.py import-official-hub --agents zhongshu
 欢迎任何形式的贡献！详见 [CONTRIBUTING.md](CONTRIBUTING.md)
 
 特别欢迎的方向：
+
 - 🎨 **UI 增强**：深色/浅色主题、响应式、动画优化
 - 🤖 **新 Agent**：适合特定场景的专职 Agent 角色
 - 📦 **Skills 生态**：各部门专用技能包
@@ -707,11 +668,11 @@ python3 scripts/skill_manager.py import-official-hub --agents zhongshu
 
 `examples/` 目录收录了真实的端到端使用案例：
 
-| 案例 | 旨意 | 涉及部门 |
-|------|------|----------|
+| 案例                                      | 旨意                                  | 涉及部门                   |
+| ----------------------------------------- | ------------------------------------- | -------------------------- |
 | [竞品分析](examples/competitive-analysis.md) | "分析 CrewAI vs AutoGen vs LangGraph" | 中书→门下→户部+兵部+礼部 |
-| [代码审查](examples/code-review.md) | "审查这段 FastAPI 代码的安全性" | 中书→门下→兵部+刑部 |
-| [周报生成](examples/weekly-report.md) | "生成本周工程团队周报" | 中书→门下→户部+礼部 |
+| [代码审查](examples/code-review.md)          | "审查这段 FastAPI 代码的安全性"       | 中书→门下→兵部+刑部      |
+| [周报生成](examples/weekly-report.md)        | "生成本周工程团队周报"                | 中书→门下→户部+礼部      |
 
 每个案例包含：完整旨意 → 中书省规划 → 门下省审核意见 → 各部执行结果 → 最终奏折。
 
